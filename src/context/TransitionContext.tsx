@@ -97,9 +97,9 @@ export function TransitionProvider({ children }: { children: ReactNode }) {
               duration: phase === 'covering' ? 0.34 : 0.44,
               ease: [0.76, 0, 0.24, 1],
             }}
-            className="fixed inset-0 z-[90] flex flex-col items-center justify-center overflow-hidden bg-[#08090C] pointer-events-auto"
+            className="fixed inset-0 z-[90] flex flex-col items-center justify-center overflow-hidden bg-[#F7F9FC] pointer-events-auto dark:bg-[#08090C]"
           >
-            <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_30%_30%,rgba(59,130,246,0.22),transparent_55%),radial-gradient(circle_at_70%_70%,rgba(139,92,246,0.22),transparent_55%)]" />
+            <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_30%_30%,rgba(59,130,246,0.15),transparent_55%),radial-gradient(circle_at_70%_70%,rgba(139,92,246,0.15),transparent_55%)] dark:bg-[radial-gradient(circle_at_30%_30%,rgba(59,130,246,0.22),transparent_55%),radial-gradient(circle_at_70%_70%,rgba(139,92,246,0.22),transparent_55%)]" />
             <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-blue-500/60 to-transparent" />
 
             <motion.div
@@ -108,13 +108,13 @@ export function TransitionProvider({ children }: { children: ReactNode }) {
               transition={{ duration: 0.24, ease: 'easeOut' }}
               className="relative flex flex-col items-center gap-3 text-center"
             >
-              <span className="font-mono text-xs tracking-[0.35em] text-blue-400 uppercase">
+              <span className="font-mono text-xs tracking-[0.35em] text-blue-600 uppercase dark:text-blue-400">
                 {targetLabel.index} // {content.ui.navigating}
               </span>
-              <span className="text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
+              <span className="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-5xl dark:text-white">
                 {targetLabel.label}
               </span>
-              <div className="mt-2 h-[2px] w-36 overflow-hidden rounded-full bg-white/10">
+              <div className="mt-2 h-[2px] w-36 overflow-hidden rounded-full bg-slate-900/10 dark:bg-white/10">
                 <motion.div
                   initial={{ x: '-100%' }}
                   animate={{ x: '100%' }}

@@ -7,11 +7,43 @@ import {
   useScroll,
   useSpring,
 } from 'framer-motion';
-import { Globe, Menu, X } from 'lucide-react';
+import { Globe, Menu, Moon, Sun, X } from 'lucide-react';
 import { getPortfolioContent } from '../data/portfolio';
 import { useLanguage, type Language } from '../context/LanguageContext';
+import { useTheme } from '../context/ThemeContext';
 import { usePageTransition } from '../context/TransitionContext';
 import { Magnetic } from './Magnetic';
+
+function ThemeToggle() {
+  const { theme, toggleTheme } = useTheme();
+  const { lang } = useLanguage();
+  const isDark = theme === 'dark';
+  const ariaLabel =
+    lang === 'vi'
+      ? isDark
+        ? 'Chuyển sang giao diện sáng'
+        : 'Chuyển sang giao diện tối'
+      : isDark
+        ? 'Switch to light theme'
+        : 'Switch to dark theme';
+
+  return (
+    <button
+      type="button"
+      onClick={toggleTheme}
+      aria-label={ariaLabel}
+      title={ariaLabel}
+      data-cursor={isDark ? 'LIGHT' : 'DARK'}
+      className="flex h-[34px] w-[34px] items-center justify-center rounded-xl border border-slate-900/12 bg-slate-900/[0.04] text-slate-700 backdrop-blur-md transition hover:border-blue-500/45 hover:text-blue-600 dark:border-white/10 dark:bg-white/[0.04] dark:text-zinc-300 dark:hover:border-blue-400/50 dark:hover:text-white"
+    >
+      {isDark ? (
+        <Sun className="h-4 w-4 text-amber-300" aria-hidden="true" />
+      ) : (
+        <Moon className="h-4 w-4 text-indigo-600" aria-hidden="true" />
+      )}
+    </button>
+  );
+}
 
 function LanguageSwitch({
   layoutGroupId,
@@ -25,9 +57,9 @@ function LanguageSwitch({
     <div
       role="group"
       aria-label="Language switch"
-      className="inline-flex items-center gap-0.5 rounded-xl border border-white/10 bg-white/[0.04] p-0.5 backdrop-blur-md"
+      className="inline-flex items-center gap-0.5 rounded-xl border border-slate-900/12 bg-slate-900/[0.04] p-0.5 backdrop-blur-md dark:border-white/10 dark:bg-white/[0.04]"
     >
-      <Globe className="mx-1.5 h-3.5 w-3.5 text-blue-400" aria-hidden="true" />
+      <Globe className="mx-1.5 h-3.5 w-3.5 text-blue-600 dark:text-blue-400" aria-hidden="true" />
       {(['en', 'vi'] as Language[]).map((code) => {
         const active = lang === code;
         return (
@@ -38,7 +70,9 @@ function LanguageSwitch({
             aria-pressed={active}
             data-cursor={code.toUpperCase()}
             className={`relative isolate rounded-lg px-2.5 py-1 font-mono text-[11px] font-semibold uppercase transition-colors ${
-              active ? 'text-white' : 'text-zinc-400 hover:text-zinc-200'
+              active
+                ? 'text-slate-900 dark:text-white'
+                : 'text-slate-500 hover:text-slate-800 dark:text-zinc-400 dark:hover:text-zinc-200'
             }`}
           >
             {active && (
@@ -49,7 +83,7 @@ function LanguageSwitch({
                     ? { duration: 0 }
                     : { type: 'spring', stiffness: 420, damping: 32 }
                 }
-                className="absolute inset-0 z-0 rounded-lg border border-blue-400/35 bg-gradient-to-r from-blue-500/30 to-violet-500/30"
+                className="absolute inset-0 z-0 rounded-lg border border-blue-500/30 bg-gradient-to-r from-blue-500/18 to-violet-500/18 dark:border-blue-400/35 dark:from-blue-500/30 dark:to-violet-500/30"
               />
             )}
             <span className="relative z-10">{code.toUpperCase()}</span>
@@ -114,7 +148,7 @@ export function Navbar() {
         <div
           className={`mx-auto flex w-full max-w-7xl items-center justify-between gap-3 rounded-2xl px-4 py-2.5 transition-all duration-300 sm:px-6 ${
             scrolled
-              ? 'border border-white/10 bg-[#08090C]/75 shadow-[0_14px_40px_rgba(0,0,0,0.55)] backdrop-blur-xl'
+              ? 'border border-slate-900/10 bg-white/80 shadow-[0_14px_40px_rgba(15,23,42,0.08)] backdrop-blur-xl dark:border-white/10 dark:bg-[#08090C]/75 dark:shadow-[0_14px_40px_rgba(0,0,0,0.55)]'
               : 'border border-transparent bg-transparent'
           }`}
         >
@@ -126,22 +160,22 @@ export function Navbar() {
               data-cursor="HOME"
               className="group flex items-center gap-3 text-left focus:outline-none"
             >
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/15 bg-gradient-to-br from-blue-500/20 to-violet-500/20 font-mono text-xs font-bold tracking-wider text-white transition group-hover:border-blue-400/50 group-hover:shadow-[0_0_20px_rgba(99,102,241,0.4)]">
+              <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-900/15 bg-gradient-to-br from-blue-500/15 to-violet-500/15 font-mono text-xs font-bold tracking-wider text-slate-900 transition group-hover:border-blue-500/50 group-hover:shadow-[0_0_20px_rgba(99,102,241,0.25)] dark:border-white/15 dark:from-blue-500/20 dark:to-violet-500/20 dark:text-white dark:group-hover:border-blue-400/50 dark:group-hover:shadow-[0_0_20px_rgba(99,102,241,0.4)]">
                 {profile.monogram}
               </span>
               <div className="hidden sm:block">
-                <span className="block text-xs font-bold tracking-wider text-white uppercase">
+                <span className="block text-xs font-bold tracking-wider text-slate-900 uppercase dark:text-white">
                   {profile.displayName}
                 </span>
-                <span className="flex items-center gap-1.5 font-mono text-[10px] text-zinc-400">
-                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]" />
+                <span className="flex items-center gap-1.5 font-mono text-[10px] text-slate-500 dark:text-zinc-400">
+                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 shadow-[0_0_8px_#10b981] dark:bg-emerald-400 dark:shadow-[0_0_8px_#34d399]" />
                   {profile.navSubtitle}
                 </span>
               </div>
             </button>
           </Magnetic>
 
-          {/* Desktop Navigation + Language Switch */}
+          {/* Desktop Navigation + Language & Theme Controls */}
           <div className="hidden items-center gap-3 lg:flex">
             <nav aria-label="Primary Navigation" className="flex items-center gap-1">
               {nav.map((route) => {
@@ -152,7 +186,9 @@ export function Navbar() {
                     type="button"
                     onClick={() => handleNav(route.path)}
                     className={`relative isolate rounded-xl px-3.5 py-2 text-xs font-semibold tracking-wide transition-colors ${
-                      active ? 'text-white' : 'text-zinc-400 hover:text-white'
+                      active
+                        ? 'text-slate-900 dark:text-white'
+                        : 'text-slate-600 hover:text-slate-900 dark:text-zinc-400 dark:hover:text-white'
                     }`}
                   >
                     {active && (
@@ -163,11 +199,11 @@ export function Navbar() {
                             ? { duration: 0 }
                             : { type: 'spring', stiffness: 380, damping: 32 }
                         }
-                        className="absolute inset-0 z-0 rounded-xl border border-white/12 bg-gradient-to-r from-blue-500/20 via-indigo-500/20 to-violet-500/20 shadow-[0_0_24px_rgba(99,102,241,0.25)]"
+                        className="absolute inset-0 z-0 rounded-xl border border-blue-500/25 bg-gradient-to-r from-blue-500/14 via-indigo-500/14 to-violet-500/14 shadow-[0_0_20px_rgba(99,102,241,0.14)] dark:border-white/12 dark:from-blue-500/20 dark:via-indigo-500/20 dark:to-violet-500/20 dark:shadow-[0_0_24px_rgba(99,102,241,0.25)]"
                       />
                     )}
                     <span className="relative z-10">
-                      <span className="mr-1.5 font-mono text-[10px] text-blue-400/80">
+                      <span className="mr-1.5 font-mono text-[10px] text-blue-600/85 dark:text-blue-400/80">
                         {route.index}
                       </span>
                       {route.label}
@@ -178,18 +214,20 @@ export function Navbar() {
             </nav>
 
             <LanguageSwitch layoutGroupId="lang-pill-desktop" />
+            <ThemeToggle />
           </div>
 
-          {/* Mobile Controls: Language Switch + Drawer Toggle */}
+          {/* Mobile Controls: Language + Theme + Drawer Toggle */}
           <div className="flex items-center gap-2 lg:hidden">
             <LanguageSwitch layoutGroupId="lang-pill-mobile-bar" />
+            <ThemeToggle />
 
             <button
               type="button"
               onClick={() => setMobileOpen((prev) => !prev)}
               aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
               aria-expanded={mobileOpen}
-              className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-white transition hover:border-blue-400/50"
+              className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-900/12 bg-slate-900/[0.04] text-slate-900 transition hover:border-blue-500/50 dark:border-white/10 dark:bg-white/5 dark:text-white dark:hover:border-blue-400/50"
             >
               {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
@@ -206,7 +244,7 @@ export function Navbar() {
             animate={{ opacity: 1, clipPath: 'inset(0% 0% 0% 0%)' }}
             exit={{ opacity: 0, clipPath: 'inset(0% 0% 100% 0%)' }}
             transition={{ duration: 0.38, ease: [0.76, 0, 0.24, 1] }}
-            className="fixed inset-0 z-[55] flex flex-col justify-between bg-[#08090C]/95 px-6 pt-24 pb-10 backdrop-blur-2xl lg:hidden"
+            className="fixed inset-0 z-[55] flex flex-col justify-between bg-[#F7F9FC]/96 px-6 pt-24 pb-10 backdrop-blur-2xl lg:hidden dark:bg-[#08090C]/95"
           >
             <nav aria-label="Mobile Navigation" className="flex flex-col gap-3">
               {nav.map((route, idx) => {
@@ -219,19 +257,21 @@ export function Navbar() {
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: 0.05 * idx + 0.08, duration: 0.35 }}
                     onClick={() => handleNav(route.path)}
-                    className={`flex items-baseline justify-between border-b border-white/10 py-3.5 text-left ${
-                      active ? 'text-white' : 'text-zinc-400'
+                    className={`flex items-baseline justify-between border-b border-slate-900/10 py-3.5 text-left dark:border-white/10 ${
+                      active ? 'text-slate-900 dark:text-white' : 'text-slate-500 dark:text-zinc-400'
                     }`}
                   >
                     <span className="text-2xl font-bold tracking-tight">{route.label}</span>
-                    <span className="font-mono text-xs text-blue-400">{route.index}</span>
+                    <span className="font-mono text-xs text-blue-600 dark:text-blue-400">
+                      {route.index}
+                    </span>
                   </motion.button>
                 );
               })}
             </nav>
 
-            <div className="space-y-1.5 border-t border-white/10 pt-5 font-mono text-xs text-zinc-400">
-              <p className="text-zinc-200">{profile.email}</p>
+            <div className="space-y-1.5 border-t border-slate-900/10 pt-5 font-mono text-xs text-slate-500 dark:border-white/10 dark:text-zinc-400">
+              <p className="text-slate-800 dark:text-zinc-200">{profile.email}</p>
               <p>{profile.location}</p>
             </div>
           </motion.div>

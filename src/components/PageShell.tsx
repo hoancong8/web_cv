@@ -44,16 +44,16 @@ export function PageShell({
     >
       <div className="mx-auto w-full max-w-7xl px-5 sm:px-8">
         {title && (
-          <header className="mb-14 border-b border-white/10 pt-8 pb-10">
+          <header className="mb-14 border-b border-slate-900/10 pt-8 pb-10 dark:border-white/10">
             {eyebrow && (
               <motion.div
                 initial={prefersReducedMotion ? undefined : { opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.45 }}
-                className="mb-4 flex items-center gap-3 font-mono text-xs tracking-[0.26em] text-blue-400 uppercase"
+                className="mb-4 flex items-center gap-3 font-mono text-xs tracking-[0.26em] text-blue-600 uppercase dark:text-blue-400"
               >
                 {index && (
-                  <span className="rounded-md border border-blue-500/30 bg-blue-500/10 px-2 py-0.5 text-blue-300">
+                  <span className="rounded-md border border-blue-600/25 bg-blue-500/10 px-2 py-0.5 text-blue-700 dark:border-blue-500/30 dark:text-blue-300">
                     {index}
                   </span>
                 )}
@@ -64,7 +64,7 @@ export function PageShell({
             <TextReveal
               text={title}
               delay={0.06}
-              className="text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl"
+              className="text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl lg:text-6xl dark:text-white"
             />
 
             {subtitle && (
@@ -72,7 +72,7 @@ export function PageShell({
                 initial={prefersReducedMotion ? undefined : { opacity: 0, y: 14 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.18 }}
-                className="mt-5 max-w-2xl text-base leading-relaxed text-zinc-400 sm:text-lg"
+                className="mt-5 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg dark:text-zinc-400"
               >
                 {subtitle}
               </motion.p>

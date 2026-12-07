@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, type ComponentType } from 'react';
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { AnimatePresence } from 'framer-motion';
 import { LanguageProvider, useLanguage } from './context/LanguageContext';
+import { ThemeProvider } from './context/ThemeContext';
 import { TransitionProvider } from './context/TransitionContext';
 import { getPortfolioContent } from './data/portfolio';
 import { Preloader } from './components/Preloader';
@@ -31,7 +32,7 @@ function RouteFallback() {
   const { ui } = getPortfolioContent(lang);
   return (
     <div className="relative z-10 flex min-h-screen w-full items-center justify-center">
-      <span className="font-mono text-xs tracking-[0.3em] text-blue-400 uppercase">
+      <span className="font-mono text-xs tracking-[0.3em] text-blue-600 uppercase dark:text-blue-400">
         {ui.loading}
       </span>
     </div>
@@ -80,20 +81,22 @@ function AnimatedRoutes() {
 export function App() {
   return (
     <BrowserRouter>
-      <LanguageProvider>
-        <TransitionProvider>
-          <Preloader />
-          <CustomCursor />
-          <AmbientBackdrop />
-          <div className="relative flex min-h-screen w-full flex-col overflow-x-clip bg-[#08090C]">
-            <Navbar />
-            <div className="w-full flex-1">
-              <AnimatedRoutes />
+      <ThemeProvider>
+        <LanguageProvider>
+          <TransitionProvider>
+            <Preloader />
+            <CustomCursor />
+            <AmbientBackdrop />
+            <div className="relative flex min-h-screen w-full flex-col overflow-x-clip bg-[#F7F9FC] text-slate-900 transition-colors duration-300 dark:bg-[#08090C] dark:text-[#F4F5F8]">
+              <Navbar />
+              <div className="w-full flex-1">
+                <AnimatedRoutes />
+              </div>
+              <Footer />
             </div>
-            <Footer />
-          </div>
-        </TransitionProvider>
-      </LanguageProvider>
+          </TransitionProvider>
+        </LanguageProvider>
+      </ThemeProvider>
     </BrowserRouter>
   );
 }

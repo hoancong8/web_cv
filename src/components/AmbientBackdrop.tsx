@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { motion, useMotionTemplate, useMotionValue, useReducedMotion, useSpring } from 'framer-motion';
+import { useTheme } from '../context/ThemeContext';
 
 interface Particle {
   x: number;
@@ -13,13 +14,23 @@ interface Particle {
 export function AmbientBackdrop() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const prefersReducedMotion = useReducedMotion();
+  const { theme } = useTheme();
+  const themeRef = useRef(theme);
+
+  useEffect(() => {
+    themeRef.current = theme;
+  }, [theme]);
 
   const mouseX = useMotionValue(-500);
   const mouseY = useMotionValue(-500);
   const smoothX = useSpring(mouseX, { stiffness: 120, damping: 24, mass: 0.6 });
   const smoothY = useSpring(mouseY, { stiffness: 120, damping: 24, mass: 0.6 });
 
-  const spotlightBg = useMotionTemplate`radial-gradient(620px circle at ${smoothX}px ${smoothY}px, rgba(99, 102, 241, 0.13), rgba(59, 130, 246, 0.05) 38%, transparent 72%)`;
+  const spotlightBg = useMotionTemplate`radial-gradient(620px circle at ${smoothX}px ${smoothY}px, ${
+    theme === 'light' ? 'rgba(79, 70, 229, 0.08)' : 'rgba(99, 102, 241, 0.13)'
+  }, ${
+    theme === 'light' ? 'rgba(59, 130, 246, 0.03)' : 'rgba(59, 130, 246, 0.05)'
+  } 38%, transparent 72%)`;
 
   useEffect(() => {
     const onMove = (e: MouseEvent) => {
@@ -92,9 +103,12 @@ export function AmbientBackdrop() {
           p.y += (dy / dist) * force * 0.7;
         }
 
+        const isLight = themeRef.current === 'light';
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(148, 163, 255, ${p.alpha})`;
+        ctx.fillStyle = isLight
+          ? `rgba(79, 70, 229, ${p.alpha * 0.7})`
+          : `rgba(148, 163, 255, ${p.alpha})`;
         ctx.fill();
 
         // Subtle connecting lines near neighbors
@@ -105,7 +119,9 @@ export function AmbientBackdrop() {
             ctx.beginPath();
             ctx.moveTo(p.x, p.y);
             ctx.lineTo(q.x, q.y);
-            ctx.strokeStyle = `rgba(99, 102, 241, ${(1 - nd / 115) * 0.11})`;
+            ctx.strokeStyle = isLight
+              ? `rgba(79, 70, 229, ${(1 - nd / 115) * 0.13})`
+              : `rgba(99, 102, 241, ${(1 - nd / 115) * 0.11})`;
             ctx.lineWidth = 0.7;
             ctx.stroke();
           }
@@ -137,7 +153,7 @@ export function AmbientBackdrop() {
             : { x: [0, 40, -25, 0], y: [0, -30, 20, 0], scale: [1, 1.08, 0.96, 1] }
         }
         transition={{ duration: 18, repeat: Infinity, ease: 'easeInOut' }}
-        className="absolute -top-40 -left-32 h-[520px] w-[520px] rounded-full bg-blue-600/15 blur-[130px]"
+        className="absolute -top-40 -left-32 h-[520px] w-[520px] rounded-full bg-blue-400/18 blur-[130px] dark:bg-blue-600/15"
       />
       <motion.div
         animate={
@@ -146,9 +162,9 @@ export function AmbientBackdrop() {
             : { x: [0, -35, 25, 0], y: [0, 35, -20, 0], scale: [1, 0.94, 1.07, 1] }
         }
         transition={{ duration: 22, repeat: Infinity, ease: 'easeInOut' }}
-        className="absolute top-1/3 -right-40 h-[560px] w-[560px] rounded-full bg-violet-600/14 blur-[140px]"
+        className="absolute top-1/3 -right-40 h-[560px] w-[560px] rounded-full bg-violet-400/18 blur-[140px] dark:bg-violet-600/14"
       />
-      <div className="absolute -bottom-48 left-1/3 h-[420px] w-[420px] rounded-full bg-indigo-500/10 blur-[120px]" />
+      <div className="absolute -bottom-48 left-1/3 h-[420px] w-[420px] rounded-full bg-indigo-400/14 blur-[120px] dark:bg-indigo-500/10" />
 
       {/* Interactive particles */}
       {!prefersReducedMotion && (

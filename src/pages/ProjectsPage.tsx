@@ -90,7 +90,7 @@ function TiltPreviewCard({
           rotateY: prefersReducedMotion ? 0 : rotateY,
           transformStyle: 'preserve-3d',
         }}
-        className="gradient-border-card group overflow-hidden rounded-3xl p-6 shadow-[0_30px_80px_-20px_rgba(0,0,0,0.75)] sm:p-10"
+        className="gradient-border-card group overflow-hidden rounded-3xl p-6 shadow-[0_24px_60px_-20px_rgba(15,23,42,0.16)] sm:p-10 dark:shadow-[0_30px_80px_-20px_rgba(0,0,0,0.75)]"
       >
         <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
           {/* Large Interactive Architecture Preview Area */}
@@ -98,18 +98,20 @@ function TiltPreviewCard({
             initial={prefersReducedMotion ? undefined : { clipPath: 'inset(0% 100% 0% 0%)' }}
             animate={{ clipPath: 'inset(0% 0% 0% 0%)' }}
             transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-            className="relative overflow-hidden rounded-2xl border border-white/10 bg-[#08090C] p-6 lg:col-span-6"
+            className="relative overflow-hidden rounded-2xl border border-slate-900/10 bg-slate-50/90 p-6 lg:col-span-6 dark:border-white/10 dark:bg-[#08090C]"
           >
-            <div className="pointer-events-none absolute -top-20 -right-20 h-64 w-64 rounded-full bg-blue-600/20 blur-3xl transition duration-500 group-hover:bg-violet-600/25" />
+            <div className="pointer-events-none absolute -top-20 -right-20 h-64 w-64 rounded-full bg-blue-500/15 blur-3xl transition duration-500 group-hover:bg-violet-500/20 dark:bg-blue-600/20 dark:group-hover:bg-violet-600/25" />
 
-            <div className="relative flex items-center justify-between border-b border-white/10 pb-4">
+            <div className="relative flex items-center justify-between border-b border-slate-900/10 pb-4 dark:border-white/10">
               <div>
-                <span className="font-mono text-[10px] tracking-[0.25em] text-blue-400 uppercase">
+                <span className="font-mono text-[10px] tracking-[0.25em] text-blue-600 uppercase dark:text-blue-400">
                   {ui.blueprintLabel}
                 </span>
-                <p className="mt-1 text-sm font-semibold text-white">{ui.blueprintSub}</p>
+                <p className="mt-1 text-sm font-semibold text-slate-900 dark:text-white">
+                  {ui.blueprintSub}
+                </p>
               </div>
-              <span className="rounded-md border border-white/10 bg-white/[0.04] px-2.5 py-1 font-mono text-[10px] text-zinc-400">
+              <span className="rounded-md border border-slate-900/10 bg-white px-2.5 py-1 font-mono text-[10px] text-slate-600 dark:border-white/10 dark:bg-white/[0.04] dark:text-zinc-400">
                 Flutter + Firebase
               </span>
             </div>
@@ -126,18 +128,18 @@ function TiltPreviewCard({
                     onClick={() => onSelectFeature(feat.id)}
                     className={`relative isolate rounded-xl border p-3 text-left transition ${
                       selected
-                        ? 'border-blue-400/50 text-white'
-                        : 'border-white/8 bg-white/[0.02] text-zinc-400 hover:border-white/20 hover:text-zinc-200'
+                        ? 'border-blue-500/50 text-slate-900 dark:border-blue-400/50 dark:text-white'
+                        : 'border-slate-900/10 bg-white/80 text-slate-600 hover:border-slate-900/20 hover:text-slate-900 dark:border-white/8 dark:bg-white/[0.02] dark:text-zinc-400 dark:hover:border-white/20 dark:hover:text-zinc-200'
                     }`}
                   >
                     {selected && (
                       <motion.span
                         layoutId="bedsit-feature-pill"
-                        className="absolute inset-0 z-0 rounded-xl bg-gradient-to-br from-blue-500/20 to-violet-500/20"
+                        className="absolute inset-0 z-0 rounded-xl bg-gradient-to-br from-blue-500/15 to-violet-500/15 dark:from-blue-500/20 dark:to-violet-500/20"
                       />
                     )}
                     <span className="relative z-10 flex flex-col gap-1.5">
-                      <Icon className="h-4 w-4 text-blue-400" />
+                      <Icon className="h-4 w-4 text-blue-600 dark:text-blue-400" />
                       <span className="text-xs leading-snug font-semibold">{feat.title}</span>
                     </span>
                   </button>
@@ -153,18 +155,18 @@ function TiltPreviewCard({
                 animate={{ opacity: 1, y: 0 }}
                 exit={prefersReducedMotion ? undefined : { opacity: 0, y: -6 }}
                 transition={{ duration: 0.22 }}
-                className="relative mt-5 rounded-xl border border-white/10 bg-white/[0.03] p-4"
+                className="relative mt-5 rounded-xl border border-slate-900/10 bg-white p-4 dark:border-white/10 dark:bg-white/[0.03]"
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-2 text-sm font-bold text-white">
-                    <ActiveIcon className="h-4 w-4 text-violet-400" />
+                  <span className="inline-flex items-center gap-2 text-sm font-bold text-slate-900 dark:text-white">
+                    <ActiveIcon className="h-4 w-4 text-violet-600 dark:text-violet-400" />
                     {activeFeature.title}
                   </span>
-                  <span className="rounded-md border border-violet-500/30 bg-violet-500/10 px-2 py-0.5 font-mono text-[10px] text-violet-300">
+                  <span className="rounded-md border border-violet-600/25 bg-violet-500/10 px-2 py-0.5 font-mono text-[10px] text-violet-700 dark:border-violet-500/30 dark:text-violet-300">
                     {activeFeature.layer}
                   </span>
                 </div>
-                <p className="mt-2 text-xs leading-relaxed text-zinc-400">
+                <p className="mt-2 text-xs leading-relaxed text-slate-600 dark:text-zinc-400">
                   {activeFeature.detail}
                 </p>
               </motion.div>
@@ -174,31 +176,33 @@ function TiltPreviewCard({
           {/* Project Narrative & Metadata */}
           <div className="space-y-6 lg:col-span-6">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="font-mono text-xs tracking-[0.26em] text-blue-400 uppercase">
+              <span className="font-mono text-xs tracking-[0.26em] text-blue-600 uppercase dark:text-blue-400">
                 {project.code}
               </span>
-              <span className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 font-mono text-xs text-zinc-300">
+              <span className="rounded-full border border-slate-900/10 bg-slate-900/[0.04] px-3 py-1 font-mono text-xs text-slate-700 dark:border-white/10 dark:bg-white/[0.04] dark:text-zinc-300">
                 {project.duration}
               </span>
             </div>
 
             <div>
-              <h2 className="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+              <h2 className="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl dark:text-white">
                 {project.title}
               </h2>
-              <p className="mt-1.5 font-mono text-xs font-semibold text-violet-300 uppercase">
+              <p className="mt-1.5 font-mono text-xs font-semibold text-violet-700 uppercase dark:text-violet-300">
                 {ui.rolePrefix}: {project.role}
               </p>
             </div>
 
-            <p className="text-sm leading-relaxed text-zinc-300 sm:text-base">{project.summary}</p>
+            <p className="text-sm leading-relaxed text-slate-700 sm:text-base dark:text-zinc-300">
+              {project.summary}
+            </p>
 
             {/* Tech Stack */}
             <div className="flex flex-wrap gap-2">
               {project.techStack.map((tech) => (
                 <span
                   key={tech}
-                  className="rounded-lg border border-blue-500/20 bg-blue-500/10 px-3 py-1 font-mono text-xs text-blue-200"
+                  className="rounded-lg border border-blue-600/20 bg-blue-50 px-3 py-1 font-mono text-xs text-blue-700 dark:border-blue-500/20 dark:bg-blue-500/10 dark:text-blue-200"
                 >
                   {tech}
                 </span>
@@ -212,7 +216,7 @@ function TiltPreviewCard({
                   type="button"
                   data-cursor="DETAILS"
                   onClick={onOpenModal}
-                  className="inline-flex items-center gap-2.5 rounded-2xl bg-gradient-to-r from-blue-600 to-violet-600 px-5 py-3 text-sm font-bold text-white shadow-[0_10px_30px_-6px_rgba(99,102,241,0.65)] transition hover:opacity-95"
+                  className="inline-flex items-center gap-2.5 rounded-2xl bg-gradient-to-r from-blue-600 to-violet-600 px-5 py-3 text-sm font-bold text-white shadow-[0_10px_30px_-6px_rgba(99,102,241,0.55)] transition hover:opacity-95"
                 >
                   <Expand className="h-4 w-4" />
                   <span>{ui.projectDetailsBtn}</span>
@@ -225,11 +229,11 @@ function TiltPreviewCard({
                   target="_blank"
                   rel="noopener noreferrer"
                   data-cursor="GITHUB"
-                  className="inline-flex items-center gap-2.5 rounded-2xl border border-white/15 bg-white/[0.04] px-5 py-3 text-sm font-semibold text-white transition hover:border-blue-400/50 hover:bg-white/[0.08]"
+                  className="inline-flex items-center gap-2.5 rounded-2xl border border-slate-900/15 bg-white/85 px-5 py-3 text-sm font-semibold text-slate-900 shadow-sm transition hover:border-blue-500/50 hover:bg-white dark:border-white/15 dark:bg-white/[0.04] dark:text-white dark:shadow-none dark:hover:border-blue-400/50 dark:hover:bg-white/[0.08]"
                 >
-                  <GitHubIcon className="h-4 w-4 text-zinc-300" />
+                  <GitHubIcon className="h-4 w-4 text-slate-700 dark:text-zinc-300" />
                   <span>{ui.viewGitHubBtn}</span>
-                  <ArrowUpRight className="h-4 w-4 text-blue-400" />
+                  <ArrowUpRight className="h-4 w-4 text-blue-600 dark:text-blue-400" />
                 </a>
               </Magnetic>
             </div>
@@ -275,22 +279,24 @@ export function ProjectsPage() {
         />
 
         {/* Cross-reference to production enterprise projects */}
-        <div className="flex flex-col justify-between gap-6 rounded-2xl border border-white/10 bg-[#0D1017]/65 p-6 sm:flex-row sm:items-center sm:p-8">
+        <div className="flex flex-col justify-between gap-6 rounded-2xl border border-slate-900/10 bg-white/85 p-6 shadow-sm sm:flex-row sm:items-center sm:p-8 dark:border-white/10 dark:bg-[#0D1017]/65 dark:shadow-none">
           <div className="space-y-1.5">
-            <span className="font-mono text-xs tracking-widest text-violet-400 uppercase">
+            <span className="font-mono text-xs tracking-widest text-violet-600 uppercase dark:text-violet-400">
               {ui.prodEyebrow}
             </span>
-            <h3 className="text-lg font-bold text-white sm:text-xl">{ui.prodTitle}</h3>
-            <p className="text-sm text-zinc-400">{ui.prodDesc}</p>
+            <h3 className="text-lg font-bold text-slate-900 sm:text-xl dark:text-white">
+              {ui.prodTitle}
+            </h3>
+            <p className="text-sm text-slate-600 dark:text-zinc-400">{ui.prodDesc}</p>
           </div>
           <Magnetic>
             <button
               type="button"
               onClick={() => navigateTo('/experience')}
-              className="inline-flex shrink-0 items-center gap-2 rounded-xl border border-white/15 bg-white/[0.04] px-5 py-3 text-xs font-semibold text-white transition hover:border-blue-400/50"
+              className="inline-flex shrink-0 items-center gap-2 rounded-xl border border-slate-900/15 bg-slate-900/[0.04] px-5 py-3 text-xs font-semibold text-slate-900 transition hover:border-blue-500/50 dark:border-white/15 dark:bg-white/[0.04] dark:text-white dark:hover:border-blue-400/50"
             >
               <span>{ui.openTimelineBtn}</span>
-              <ArrowRight className="h-3.5 w-3.5 text-blue-400" />
+              <ArrowRight className="h-3.5 w-3.5 text-blue-600 dark:text-blue-400" />
             </button>
           </Magnetic>
         </div>
@@ -307,7 +313,7 @@ export function ProjectsPage() {
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
                 onClick={() => setModalOpen(false)}
-                className="fixed inset-0 z-[95] flex items-center justify-center bg-black/80 p-4 backdrop-blur-md sm:p-6"
+                className="fixed inset-0 z-[95] flex items-center justify-center bg-slate-950/55 p-4 backdrop-blur-md sm:p-6 dark:bg-black/80"
               >
                 <motion.div
                   role="dialog"
@@ -318,47 +324,54 @@ export function ProjectsPage() {
                   exit={prefersReducedMotion ? undefined : { opacity: 0, scale: 0.95, y: 12 }}
                   transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
                   onClick={(e) => e.stopPropagation()}
-                  className="relative flex max-h-[86vh] w-full max-w-2xl flex-col overflow-hidden rounded-3xl border border-white/15 bg-[#0C0E15] shadow-[0_30px_90px_rgba(0,0,0,0.85)]"
+                  className="relative flex max-h-[86vh] w-full max-w-2xl flex-col overflow-hidden rounded-3xl border border-slate-900/15 bg-white shadow-[0_30px_90px_rgba(15,23,42,0.28)] dark:border-white/15 dark:bg-[#0C0E15] dark:shadow-[0_30px_90px_rgba(0,0,0,0.85)]"
                 >
-                  <div className="flex items-start justify-between gap-4 border-b border-white/10 p-6 pb-5 sm:px-8">
+                  <div className="flex items-start justify-between gap-4 border-b border-slate-900/10 p-6 pb-5 sm:px-8 dark:border-white/10">
                     <div>
-                      <span className="font-mono text-xs text-blue-400 uppercase">
+                      <span className="font-mono text-xs text-blue-600 uppercase dark:text-blue-400">
                         {project.code} · {project.duration}
                       </span>
-                      <h3 id="modal-project-title" className="mt-1 text-2xl font-extrabold text-white">
+                      <h3
+                        id="modal-project-title"
+                        className="mt-1 text-2xl font-extrabold text-slate-900 dark:text-white"
+                      >
                         {project.title}
                       </h3>
-                      <p className="mt-1 font-mono text-xs text-violet-300">{project.role}</p>
+                      <p className="mt-1 font-mono text-xs text-violet-700 dark:text-violet-300">
+                        {project.role}
+                      </p>
                     </div>
 
                     <button
                       type="button"
                       onClick={() => setModalOpen(false)}
                       aria-label="Close project details modal"
-                      className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-zinc-300 transition hover:border-blue-400/50 hover:text-white"
+                      className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-900/10 bg-slate-900/[0.04] text-slate-600 transition hover:border-blue-500/50 hover:text-slate-900 dark:border-white/10 dark:bg-white/5 dark:text-zinc-300 dark:hover:border-blue-400/50 dark:hover:text-white"
                     >
                       <X className="h-4 w-4" />
                     </button>
                   </div>
 
                   <div className="flex-1 space-y-6 overflow-y-auto p-6 sm:px-8">
-                    <p className="text-sm leading-relaxed text-zinc-300">{project.summary}</p>
+                    <p className="text-sm leading-relaxed text-slate-700 dark:text-zinc-300">
+                      {project.summary}
+                    </p>
 
                     <div>
-                      <h4 className="mb-3 font-mono text-xs tracking-wider text-zinc-400 uppercase">
+                      <h4 className="mb-3 font-mono text-xs tracking-wider text-slate-500 uppercase dark:text-zinc-400">
                         {ui.modalFeaturesTitle}
                       </h4>
                       <div className="grid gap-3 sm:grid-cols-2">
                         {project.features.map((feat) => (
                           <div
                             key={feat.id}
-                            className="rounded-xl border border-white/10 bg-white/[0.03] p-3.5"
+                            className="rounded-xl border border-slate-900/10 bg-slate-50 p-3.5 dark:border-white/10 dark:bg-white/[0.03]"
                           >
-                            <div className="flex items-center gap-2 text-sm font-semibold text-white">
-                              <CheckCircle2 className="h-4 w-4 shrink-0 text-blue-400" />
+                            <div className="flex items-center gap-2 text-sm font-semibold text-slate-900 dark:text-white">
+                              <CheckCircle2 className="h-4 w-4 shrink-0 text-blue-600 dark:text-blue-400" />
                               <span>{feat.title}</span>
                             </div>
-                            <p className="mt-1.5 text-xs leading-relaxed text-zinc-400">
+                            <p className="mt-1.5 text-xs leading-relaxed text-slate-600 dark:text-zinc-400">
                               {feat.detail}
                             </p>
                           </div>
@@ -367,14 +380,14 @@ export function ProjectsPage() {
                     </div>
 
                     <div>
-                      <h4 className="mb-3 font-mono text-xs tracking-wider text-zinc-400 uppercase">
+                      <h4 className="mb-3 font-mono text-xs tracking-wider text-slate-500 uppercase dark:text-zinc-400">
                         {ui.modalStackTitle}
                       </h4>
                       <div className="flex flex-wrap gap-2">
                         {project.techStack.map((tech) => (
                           <span
                             key={tech}
-                            className="rounded-lg border border-blue-500/25 bg-blue-500/10 px-3 py-1 font-mono text-xs text-blue-200"
+                            className="rounded-lg border border-blue-600/20 bg-blue-50 px-3 py-1 font-mono text-xs text-blue-700 dark:border-blue-500/25 dark:bg-blue-500/10 dark:text-blue-200"
                           >
                             {tech}
                           </span>
@@ -383,11 +396,11 @@ export function ProjectsPage() {
                     </div>
                   </div>
 
-                  <div className="flex flex-wrap items-center justify-end gap-3 border-t border-white/10 bg-[#0C0E15] px-6 py-4 sm:px-8">
+                  <div className="flex flex-wrap items-center justify-end gap-3 border-t border-slate-900/10 bg-slate-50 px-6 py-4 sm:px-8 dark:border-white/10 dark:bg-[#0C0E15]">
                     <button
                       type="button"
                       onClick={() => setModalOpen(false)}
-                      className="rounded-xl border border-white/10 px-4 py-2.5 text-xs font-semibold text-zinc-300 transition hover:bg-white/5"
+                      className="rounded-xl border border-slate-900/15 px-4 py-2.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-900/5 dark:border-white/10 dark:text-zinc-300 dark:hover:bg-white/5"
                     >
                       {ui.modalCloseBtn}
                     </button>

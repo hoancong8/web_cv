@@ -62,14 +62,16 @@ export function ContactPage() {
           >
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div className="flex items-center gap-4">
-                <span className="flex h-12 w-12 items-center justify-center rounded-xl border border-blue-500/30 bg-blue-500/10 text-blue-400">
+                <span className="flex h-12 w-12 items-center justify-center rounded-xl border border-blue-600/25 bg-blue-500/10 text-blue-600 dark:border-blue-500/30 dark:text-blue-400">
                   <Mail className="h-5 w-5" />
                 </span>
                 <div>
-                  <p className="font-mono text-[11px] text-zinc-400 uppercase">{ui.emailLabel}</p>
+                  <p className="font-mono text-[11px] text-slate-500 uppercase dark:text-zinc-400">
+                    {ui.emailLabel}
+                  </p>
                   <a
                     href={`mailto:${profile.email}`}
-                    className="mt-0.5 block text-base font-bold text-white transition hover:text-blue-400"
+                    className="mt-0.5 block text-base font-bold text-slate-900 transition hover:text-blue-600 dark:text-white dark:hover:text-blue-400"
                   >
                     {profile.email}
                   </a>
@@ -81,16 +83,16 @@ export function ContactPage() {
                   type="button"
                   data-cursor="COPY"
                   onClick={() => handleCopy(profile.email, 'email')}
-                  className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/[0.04] px-3.5 py-2 font-mono text-xs font-medium text-zinc-200 transition hover:border-blue-400/50 hover:text-white"
+                  className="inline-flex items-center gap-2 rounded-xl border border-slate-900/15 bg-slate-900/[0.04] px-3.5 py-2 font-mono text-xs font-medium text-slate-700 transition hover:border-blue-500/50 hover:text-slate-900 dark:border-white/15 dark:bg-white/[0.04] dark:text-zinc-200 dark:hover:border-blue-400/50 dark:hover:text-white"
                 >
                   {copiedField === 'email' ? (
                     <>
-                      <Check className="h-3.5 w-3.5 text-emerald-400" />
-                      <span className="text-emerald-300">{ui.copied}</span>
+                      <Check className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+                      <span className="text-emerald-700 dark:text-emerald-300">{ui.copied}</span>
                     </>
                   ) : (
                     <>
-                      <Copy className="h-3.5 w-3.5 text-blue-400" />
+                      <Copy className="h-3.5 w-3.5 text-blue-600 dark:text-blue-400" />
                       <span>{ui.copyEmail}</span>
                     </>
                   )}
@@ -102,18 +104,20 @@ export function ContactPage() {
           {/* Phone Card */}
           <motion.div
             whileHover={prefersReducedMotion ? undefined : { y: -3 }}
-            className="rounded-2xl border border-white/10 bg-[#0D1017]/80 p-6 transition hover:border-blue-500/40"
+            className="rounded-2xl border border-slate-900/10 bg-white/85 p-6 shadow-sm transition hover:border-blue-500/45 dark:border-white/10 dark:bg-[#0D1017]/80 dark:shadow-none dark:hover:border-blue-500/40"
           >
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div className="flex items-center gap-4">
-                <span className="flex h-12 w-12 items-center justify-center rounded-xl border border-violet-500/30 bg-violet-500/10 text-violet-400">
+                <span className="flex h-12 w-12 items-center justify-center rounded-xl border border-violet-600/25 bg-violet-500/10 text-violet-600 dark:border-violet-500/30 dark:text-violet-400">
                   <Phone className="h-5 w-5" />
                 </span>
                 <div>
-                  <p className="font-mono text-[11px] text-zinc-400 uppercase">{ui.phoneLabel}</p>
+                  <p className="font-mono text-[11px] text-slate-500 uppercase dark:text-zinc-400">
+                    {ui.phoneLabel}
+                  </p>
                   <a
                     href={`tel:${profile.phone}`}
-                    className="mt-0.5 block text-base font-bold text-white transition hover:text-violet-300"
+                    className="mt-0.5 block text-base font-bold text-slate-900 transition hover:text-violet-600 dark:text-white dark:hover:text-violet-300"
                   >
                     {profile.phone}
                   </a>
@@ -125,16 +129,16 @@ export function ContactPage() {
                   type="button"
                   data-cursor="COPY"
                   onClick={() => handleCopy(profile.phone, 'phone')}
-                  className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/[0.04] px-3.5 py-2 font-mono text-xs font-medium text-zinc-200 transition hover:border-violet-400/50 hover:text-white"
+                  className="inline-flex items-center gap-2 rounded-xl border border-slate-900/15 bg-slate-900/[0.04] px-3.5 py-2 font-mono text-xs font-medium text-slate-700 transition hover:border-violet-500/50 hover:text-slate-900 dark:border-white/15 dark:bg-white/[0.04] dark:text-zinc-200 dark:hover:border-violet-400/50 dark:hover:text-white"
                 >
                   {copiedField === 'phone' ? (
                     <>
-                      <Check className="h-3.5 w-3.5 text-emerald-400" />
-                      <span className="text-emerald-300">{ui.copied}</span>
+                      <Check className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+                      <span className="text-emerald-700 dark:text-emerald-300">{ui.copied}</span>
                     </>
                   ) : (
                     <>
-                      <Copy className="h-3.5 w-3.5 text-violet-400" />
+                      <Copy className="h-3.5 w-3.5 text-violet-600 dark:text-violet-400" />
                       <span>{ui.copyPhone}</span>
                     </>
                   )}
@@ -151,31 +155,41 @@ export function ContactPage() {
               target="_blank"
               rel="noopener noreferrer"
               data-cursor="OPEN"
-              className="group flex flex-col justify-between rounded-2xl border border-white/10 bg-[#0D1017]/80 p-6 transition hover:border-blue-500/40"
+              className="group flex flex-col justify-between rounded-2xl border border-slate-900/10 bg-white/85 p-6 shadow-sm transition hover:border-blue-500/45 dark:border-white/10 dark:bg-[#0D1017]/80 dark:shadow-none dark:hover:border-blue-500/40"
             >
               <div className="flex items-center justify-between">
-                <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-white">
+                <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-900/10 bg-slate-900/[0.04] text-slate-900 dark:border-white/10 dark:bg-white/[0.04] dark:text-white">
                   <GitHubIcon className="h-5 w-5" />
                 </span>
-                <ArrowUpRight className="h-4 w-4 text-zinc-400 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-blue-400" />
+                <ArrowUpRight className="h-4 w-4 text-slate-400 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-blue-600 dark:text-zinc-400 dark:group-hover:text-blue-400" />
               </div>
               <div className="mt-5">
-                <p className="font-mono text-[11px] text-zinc-400 uppercase">{ui.githubLabel}</p>
-                <p className="mt-1 text-sm font-bold text-white">{profile.githubHandle}</p>
+                <p className="font-mono text-[11px] text-slate-500 uppercase dark:text-zinc-400">
+                  {ui.githubLabel}
+                </p>
+                <p className="mt-1 text-sm font-bold text-slate-900 dark:text-white">
+                  {profile.githubHandle}
+                </p>
               </div>
             </motion.a>
 
             <motion.div
               whileHover={prefersReducedMotion ? undefined : { y: -3 }}
-              className="flex flex-col justify-between rounded-2xl border border-white/10 bg-[#0D1017]/80 p-6 transition hover:border-violet-500/40"
+              className="flex flex-col justify-between rounded-2xl border border-slate-900/10 bg-white/85 p-6 shadow-sm transition hover:border-violet-500/45 dark:border-white/10 dark:bg-[#0D1017]/80 dark:shadow-none dark:hover:border-violet-500/40"
             >
-              <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-violet-400">
+              <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-900/10 bg-slate-900/[0.04] text-violet-600 dark:border-white/10 dark:bg-white/[0.04] dark:text-violet-400">
                 <MapPin className="h-5 w-5" />
               </span>
               <div className="mt-5">
-                <p className="font-mono text-[11px] text-zinc-400 uppercase">{ui.locationLabel}</p>
-                <p className="mt-1 text-sm font-bold text-white">{profile.shortLocation}</p>
-                <p className="mt-0.5 text-xs text-zinc-500">{profile.district}</p>
+                <p className="font-mono text-[11px] text-slate-500 uppercase dark:text-zinc-400">
+                  {ui.locationLabel}
+                </p>
+                <p className="mt-1 text-sm font-bold text-slate-900 dark:text-white">
+                  {profile.shortLocation}
+                </p>
+                <p className="mt-0.5 text-xs text-slate-500 dark:text-zinc-500">
+                  {profile.district}
+                </p>
               </div>
             </motion.div>
           </div>
@@ -184,22 +198,24 @@ export function ContactPage() {
         {/* Direct Email Interaction Composer */}
         <form
           onSubmit={handleComposeMail}
-          className="flex flex-col justify-between rounded-3xl border border-white/10 bg-[#0D1017]/85 p-6 backdrop-blur-xl sm:p-8 lg:col-span-6"
+          className="flex flex-col justify-between rounded-3xl border border-slate-900/10 bg-white/90 p-6 shadow-[0_14px_38px_-22px_rgba(15,23,42,0.14)] backdrop-blur-xl sm:p-8 lg:col-span-6 dark:border-white/10 dark:bg-[#0D1017]/85 dark:shadow-none"
         >
           <div className="space-y-5">
             <div>
-              <span className="font-mono text-xs tracking-widest text-blue-400 uppercase">
+              <span className="font-mono text-xs tracking-widest text-blue-600 uppercase dark:text-blue-400">
                 {ui.quickMsgEyebrow}
               </span>
-              <h2 className="mt-1.5 text-2xl font-bold text-white">{ui.quickMsgTitle}</h2>
-              <p className="mt-1 text-xs text-zinc-400">
+              <h2 className="mt-1.5 text-2xl font-bold text-slate-900 dark:text-white">
+                {ui.quickMsgTitle}
+              </h2>
+              <p className="mt-1 text-xs text-slate-600 dark:text-zinc-400">
                 {ui.quickMsgHint} {profile.email}.
               </p>
             </div>
 
             <div className="grid gap-4 sm:grid-cols-2">
               <label htmlFor="contact-name" className="block space-y-1.5">
-                <span className="font-mono text-[11px] text-zinc-400 uppercase">
+                <span className="font-mono text-[11px] text-slate-500 uppercase dark:text-zinc-400">
                   {ui.formNameLabel}
                 </span>
                 <input
@@ -210,12 +226,12 @@ export function ContactPage() {
                   value={senderName}
                   onChange={(e) => setSenderName(e.target.value)}
                   placeholder={ui.formNamePlaceholder}
-                  className="w-full rounded-xl border border-white/10 bg-[#08090C] px-3.5 py-2.5 text-sm text-white placeholder-zinc-600 transition outline-none focus:border-blue-500"
+                  className="w-full rounded-xl border border-slate-900/12 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 transition outline-none focus:border-blue-500 dark:border-white/10 dark:bg-[#08090C] dark:text-white dark:placeholder-zinc-600"
                 />
               </label>
 
               <label htmlFor="contact-subject" className="block space-y-1.5">
-                <span className="font-mono text-[11px] text-zinc-400 uppercase">
+                <span className="font-mono text-[11px] text-slate-500 uppercase dark:text-zinc-400">
                   {ui.formSubjectLabel}
                 </span>
                 <input
@@ -225,13 +241,13 @@ export function ContactPage() {
                   value={subject}
                   onChange={(e) => setSubject(e.target.value)}
                   placeholder={ui.formSubjectPlaceholder}
-                  className="w-full rounded-xl border border-white/10 bg-[#08090C] px-3.5 py-2.5 text-sm text-white placeholder-zinc-600 transition outline-none focus:border-blue-500"
+                  className="w-full rounded-xl border border-slate-900/12 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 transition outline-none focus:border-blue-500 dark:border-white/10 dark:bg-[#08090C] dark:text-white dark:placeholder-zinc-600"
                 />
               </label>
             </div>
 
             <label htmlFor="contact-message" className="block space-y-1.5">
-              <span className="font-mono text-[11px] text-zinc-400 uppercase">
+              <span className="font-mono text-[11px] text-slate-500 uppercase dark:text-zinc-400">
                 {ui.formMessageLabel}
               </span>
               <textarea
@@ -242,13 +258,15 @@ export function ContactPage() {
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
                 placeholder={ui.formMessagePlaceholder}
-                className="w-full resize-none rounded-xl border border-white/10 bg-[#08090C] px-3.5 py-2.5 text-sm text-white placeholder-zinc-600 transition outline-none focus:border-blue-500"
+                className="w-full resize-none rounded-xl border border-slate-900/12 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 transition outline-none focus:border-blue-500 dark:border-white/10 dark:bg-[#08090C] dark:text-white dark:placeholder-zinc-600"
               />
             </label>
           </div>
 
-          <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-5">
-            <span className="font-mono text-xs text-emerald-400">● {profile.availability}</span>
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-slate-900/10 pt-5 dark:border-white/10">
+            <span className="font-mono text-xs text-emerald-600 dark:text-emerald-400">
+              ● {profile.availability}
+            </span>
 
             <Magnetic>
               <button

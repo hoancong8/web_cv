@@ -1,8 +1,11 @@
 import { useEffect, useState } from 'react';
 import { motion, useMotionValue, useReducedMotion, useSpring } from 'framer-motion';
+import { useTheme } from '../context/ThemeContext';
 
 export function CustomCursor() {
   const prefersReducedMotion = useReducedMotion();
+  const { theme } = useTheme();
+  const isLight = theme === 'light';
   const [enabled, setEnabled] = useState(false);
   const [hovering, setHovering] = useState(false);
   const [label, setLabel] = useState<string>('');
@@ -70,14 +73,24 @@ export function CustomCursor() {
           width: label ? 64 : hovering ? 44 : 28,
           height: label ? 64 : hovering ? 44 : 28,
           scale: pressed ? 0.85 : 1,
-          borderColor: hovering ? 'rgba(139, 92, 246, 0.85)' : 'rgba(96, 165, 250, 0.5)',
-          backgroundColor: hovering ? 'rgba(99, 102, 241, 0.14)' : 'rgba(99, 102, 241, 0)',
+          borderColor: hovering
+            ? isLight
+              ? 'rgba(109, 40, 217, 0.8)'
+              : 'rgba(139, 92, 246, 0.85)'
+            : isLight
+              ? 'rgba(37, 99, 235, 0.55)'
+              : 'rgba(96, 165, 250, 0.5)',
+          backgroundColor: hovering
+            ? isLight
+              ? 'rgba(79, 70, 229, 0.16)'
+              : 'rgba(99, 102, 241, 0.14)'
+            : 'rgba(99, 102, 241, 0)',
         }}
         transition={{ duration: 0.18, ease: 'easeOut' }}
         className="fixed top-0 left-0 flex items-center justify-center rounded-full border backdrop-blur-[1px]"
       >
         {label && (
-          <span className="font-mono text-[10px] font-semibold tracking-wider text-white uppercase">
+          <span className="font-mono text-[10px] font-semibold tracking-wider text-slate-900 uppercase dark:text-white">
             {label}
           </span>
         )}
@@ -96,7 +109,7 @@ export function CustomCursor() {
           opacity: hovering ? 0 : 1,
         }}
         transition={{ duration: 0.12 }}
-        className="fixed top-0 left-0 h-1.5 w-1.5 rounded-full bg-blue-400 shadow-[0_0_12px_rgba(96,165,250,0.9)]"
+        className="fixed top-0 left-0 h-1.5 w-1.5 rounded-full bg-blue-600 shadow-[0_0_12px_rgba(37,99,235,0.75)] dark:bg-blue-400 dark:shadow-[0_0_12px_rgba(96,165,250,0.9)]"
       />
     </div>
   );

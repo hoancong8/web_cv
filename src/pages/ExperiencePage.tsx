@@ -69,13 +69,13 @@ export function ExperiencePage() {
       <div ref={timelineRef} className="relative pl-8 sm:pl-12">
         {/* Static track + animated GSAP glowing progress spine */}
         <div
-          className="absolute top-2 bottom-2 left-[11px] w-[2px] bg-white/10 sm:left-[15px]"
+          className="absolute top-2 bottom-2 left-[11px] w-[2px] bg-slate-900/10 sm:left-[15px] dark:bg-white/10"
           aria-hidden="true"
         />
         <div
           ref={spineRef}
           style={{ transformOrigin: 'top' }}
-          className="absolute top-2 bottom-2 left-[11px] w-[2px] bg-gradient-to-b from-blue-500 via-indigo-400 to-violet-500 shadow-[0_0_16px_rgba(99,102,241,0.7)] sm:left-[15px]"
+          className="absolute top-2 bottom-2 left-[11px] w-[2px] bg-gradient-to-b from-blue-500 via-indigo-400 to-violet-500 shadow-[0_0_16px_rgba(99,102,241,0.5)] sm:left-[15px] dark:shadow-[0_0_16px_rgba(99,102,241,0.7)]"
           aria-hidden="true"
         />
 
@@ -91,37 +91,37 @@ export function ExperiencePage() {
                   aria-hidden="true"
                   className={`absolute top-2 -left-8 flex h-6 w-6 items-center justify-center rounded-full border sm:-left-12 sm:h-8 sm:w-8 ${
                     exp.isCurrent
-                      ? 'border-blue-400 bg-blue-500/20 shadow-[0_0_24px_rgba(59,130,246,0.7)]'
-                      : 'border-white/20 bg-[#0D1017]'
+                      ? 'border-blue-500 bg-blue-50 shadow-[0_0_20px_rgba(59,130,246,0.35)] dark:border-blue-400 dark:bg-blue-500/20 dark:shadow-[0_0_24px_rgba(59,130,246,0.7)]'
+                      : 'border-slate-900/20 bg-white dark:border-white/20 dark:bg-[#0D1017]'
                   }`}
                 >
                   <span
                     className={`h-2.5 w-2.5 rounded-full ${
-                      exp.isCurrent ? 'bg-blue-400' : 'bg-zinc-400'
+                      exp.isCurrent ? 'bg-blue-600 dark:bg-blue-400' : 'bg-slate-400 dark:bg-zinc-400'
                     }`}
                   />
                 </span>
 
-                <div className="rounded-3xl border border-white/10 bg-[#0D1017]/80 p-6 backdrop-blur-xl transition duration-300 hover:border-blue-500/35 sm:p-8">
-                  <div className="flex flex-wrap items-start justify-between gap-4 border-b border-white/10 pb-6">
+                <div className="rounded-3xl border border-slate-900/10 bg-white/85 p-6 shadow-[0_14px_38px_-22px_rgba(15,23,42,0.14)] backdrop-blur-xl transition duration-300 hover:border-blue-500/40 sm:p-8 dark:border-white/10 dark:bg-[#0D1017]/80 dark:shadow-none dark:hover:border-blue-500/35">
+                  <div className="flex flex-wrap items-start justify-between gap-4 border-b border-slate-900/10 pb-6 dark:border-white/10">
                     <div className="space-y-2">
                       <div className="flex flex-wrap items-center gap-2.5">
-                        <span className="inline-flex items-center gap-1.5 font-mono text-xs text-blue-400 uppercase">
+                        <span className="inline-flex items-center gap-1.5 font-mono text-xs text-blue-600 uppercase dark:text-blue-400">
                           <Briefcase className="h-3.5 w-3.5" />
                           {exp.role}
                         </span>
                         {exp.isCurrent && (
-                          <span className="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-emerald-300 uppercase">
+                          <span className="rounded-full border border-emerald-600/25 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-emerald-700 uppercase dark:border-emerald-500/30 dark:text-emerald-300">
                             {ui.currentRole}
                           </span>
                         )}
                       </div>
-                      <h2 className="text-xl font-extrabold tracking-tight text-white sm:text-2xl">
+                      <h2 className="text-xl font-extrabold tracking-tight text-slate-900 sm:text-2xl dark:text-white">
                         {exp.company}
                       </h2>
                     </div>
 
-                    <span className="rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-1.5 font-mono text-xs font-medium text-zinc-300">
+                    <span className="rounded-xl border border-slate-900/10 bg-slate-900/[0.04] px-3.5 py-1.5 font-mono text-xs font-medium text-slate-700 dark:border-white/10 dark:bg-white/[0.04] dark:text-zinc-300">
                       {exp.period}
                     </span>
                   </div>
@@ -132,9 +132,9 @@ export function ExperiencePage() {
                       {exp.responsibilities.map((item) => (
                         <li
                           key={item}
-                          className="flex items-start gap-3 text-sm text-zinc-300 sm:text-base"
+                          className="flex items-start gap-3 text-sm text-slate-700 sm:text-base dark:text-zinc-300"
                         >
-                          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-blue-400" />
+                          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-blue-600 dark:text-blue-400" />
                           <span>{item}</span>
                         </li>
                       ))}
@@ -145,12 +145,12 @@ export function ExperiencePage() {
                   {exp.projects && (
                     <div className="mt-6 space-y-6">
                       <div className="flex flex-wrap items-center justify-between gap-3">
-                        <span className="inline-flex items-center gap-2 font-mono text-xs text-zinc-400 uppercase">
-                          <Layers className="h-3.5 w-3.5 text-violet-400" />
+                        <span className="inline-flex items-center gap-2 font-mono text-xs text-slate-500 uppercase dark:text-zinc-400">
+                          <Layers className="h-3.5 w-3.5 text-violet-600 dark:text-violet-400" />
                           {ui.projectBreakdown}
                         </span>
 
-                        <div className="flex flex-wrap gap-1.5 rounded-xl border border-white/10 bg-[#08090C] p-1">
+                        <div className="flex flex-wrap gap-1.5 rounded-xl border border-slate-900/10 bg-slate-100/90 p-1 dark:border-white/10 dark:bg-[#08090C]">
                           {(
                             [
                               { id: 'all', label: ui.allProjects },
@@ -165,13 +165,15 @@ export function ExperiencePage() {
                                 type="button"
                                 onClick={() => setTpvFilter(tab.id)}
                                 className={`relative isolate rounded-lg px-3 py-1.5 font-mono text-xs font-medium transition ${
-                                  active ? 'text-white' : 'text-zinc-400 hover:text-zinc-200'
+                                  active
+                                    ? 'text-slate-900 dark:text-white'
+                                    : 'text-slate-600 hover:text-slate-900 dark:text-zinc-400 dark:hover:text-zinc-200'
                                 }`}
                               >
                                 {active && (
                                   <motion.span
                                     layoutId="tpv-project-tab"
-                                    className="absolute inset-0 z-0 rounded-lg border border-blue-400/30 bg-gradient-to-r from-blue-500/25 to-violet-500/25"
+                                    className="absolute inset-0 z-0 rounded-lg border border-blue-500/30 bg-white shadow-xs dark:border-blue-400/30 dark:bg-gradient-to-r dark:from-blue-500/25 dark:to-violet-500/25 dark:shadow-none"
                                   />
                                 )}
                                 <span className="relative z-10">{tab.label}</span>
@@ -191,11 +193,11 @@ export function ExperiencePage() {
                               animate={{ opacity: 1, y: 0 }}
                               exit={prefersReducedMotion ? undefined : { opacity: 0, scale: 0.97 }}
                               transition={{ duration: 0.28 }}
-                              className={`rounded-2xl border border-white/10 bg-[#08090C]/80 p-5 ${
+                              className={`rounded-2xl border border-slate-900/10 bg-slate-50/90 p-5 dark:border-white/10 dark:bg-[#08090C]/80 ${
                                 tpvFilter !== 'all' ? 'lg:col-span-2' : ''
                               }`}
                             >
-                              <h3 className="text-base font-bold text-white sm:text-lg">
+                              <h3 className="text-base font-bold text-slate-900 sm:text-lg dark:text-white">
                                 {proj.title}
                               </h3>
 
@@ -203,7 +205,7 @@ export function ExperiencePage() {
                                 {proj.stack.map((tech) => (
                                   <span
                                     key={tech}
-                                    className="rounded-md border border-blue-500/20 bg-blue-500/10 px-2 py-0.5 font-mono text-[11px] text-blue-300"
+                                    className="rounded-md border border-blue-600/20 bg-blue-50 px-2 py-0.5 font-mono text-[11px] text-blue-700 dark:border-blue-500/20 dark:bg-blue-500/10 dark:text-blue-300"
                                   >
                                     {tech}
                                   </span>
@@ -214,9 +216,9 @@ export function ExperiencePage() {
                                 {proj.responsibilities.map((resp) => (
                                   <li
                                     key={resp}
-                                    className="flex items-start gap-2.5 text-sm text-zinc-300"
+                                    className="flex items-start gap-2.5 text-sm text-slate-700 dark:text-zinc-300"
                                   >
-                                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-violet-400" />
+                                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-violet-600 dark:text-violet-400" />
                                     <span>{resp}</span>
                                   </li>
                                 ))}

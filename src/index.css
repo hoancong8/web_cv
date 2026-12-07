@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -14,9 +16,17 @@
     min-height: 100%;
     margin: 0;
     padding: 0;
+    background-color: #f7f9fc;
+    color: #0f172a;
+    overflow-x: clip;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  html.dark,
+  html.dark body,
+  html.dark #root {
     background-color: #08090C;
     color: #F4F5F8;
-    overflow-x: clip;
   }
 
   html {
@@ -42,7 +52,13 @@
 
 .gradient-border-card {
   position: relative;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.94), rgba(248, 250, 252, 0.96));
+  box-shadow: 0 20px 50px -24px rgba(15, 23, 42, 0.14);
+}
+
+html.dark .gradient-border-card {
   background: linear-gradient(180deg, rgba(19, 22, 32, 0.85), rgba(11, 13, 19, 0.92));
+  box-shadow: none;
 }
 
 .gradient-border-card::before {
@@ -53,17 +69,28 @@
   border-radius: inherit;
   background: conic-gradient(
     from var(--border-angle),
-    rgba(59, 130, 246, 0.15) 0deg,
-    rgba(99, 102, 241, 0.65) 85deg,
-    rgba(139, 92, 246, 0.65) 140deg,
-    rgba(255, 255, 255, 0.08) 210deg,
-    rgba(59, 130, 246, 0.15) 360deg
+    rgba(37, 99, 235, 0.14) 0deg,
+    rgba(79, 70, 229, 0.45) 85deg,
+    rgba(124, 58, 237, 0.42) 140deg,
+    rgba(15, 23, 42, 0.08) 210deg,
+    rgba(37, 99, 235, 0.14) 360deg
   );
   -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
   pointer-events: none;
   animation: rotate-border 7s linear infinite;
+}
+
+html.dark .gradient-border-card::before {
+  background: conic-gradient(
+    from var(--border-angle),
+    rgba(59, 130, 246, 0.15) 0deg,
+    rgba(99, 102, 241, 0.65) 85deg,
+    rgba(139, 92, 246, 0.65) 140deg,
+    rgba(255, 255, 255, 0.08) 210deg,
+    rgba(59, 130, 246, 0.15) 360deg
+  );
 }
 
 @keyframes rotate-border {
@@ -75,20 +102,32 @@
 .architectural-grid {
   background-size: 64px 64px;
   background-image:
+    linear-gradient(to right, rgba(15, 23, 42, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.045) 1px, transparent 1px);
+}
+
+html.dark .architectural-grid {
+  background-image:
     linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
 }
 
-/* Custom thin dark scrollbar */
+/* Custom thin adaptive scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
 }
 ::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+html.dark ::-webkit-scrollbar-track {
   background: #08090C;
 }
 ::-webkit-scrollbar-thumb {
-  background: #1F2433;
+  background: #cbd5e1;
   border-radius: 999px;
+}
+html.dark ::-webkit-scrollbar-thumb {
+  background: #1F2433;
 }
 ::-webkit-scrollbar-thumb:hover {
   background: #3B82F6;
